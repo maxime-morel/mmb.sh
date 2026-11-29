@@ -1,5 +1,5 @@
 <header class="header">
-    <nav class="nav">
+    <nav class="header-nav">
         <div class="logo">
             {{- $label_text := (site.Params.label.text | default site.Title) }}
             {{- if site.Title }}
@@ -7,10 +7,7 @@
                 {{- if site.Params.label.icon }}
                 {{- $img := resources.Get site.Params.label.icon }}
                 {{- if $img }}
-                    {{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "gif") -}}
-                    {{- if hugo.IsExtended -}}
-                        {{- $processableFormats = $processableFormats | append "webp" -}}
-                    {{- end -}}
+                    {{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "gif" "webp") -}}
                     {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}
                     {{- if and (in $processableFormats $img.MediaType.SubType) (eq $prod true)}}
                         {{- if site.Params.label.iconHeight }}
@@ -19,10 +16,10 @@
                             {{- $img = $img.Resize "x30" }}
                         {{- end }}
                     {{- end }}
-                    <img src="{{ $img.Permalink }}" alt="" aria-label="logo"
+                    <img src="{{ $img.Permalink }}" alt=""
                         height="{{- site.Params.label.iconHeight | default "30" -}}">
                 {{- else }}
-                <img src="{{- site.Params.label.icon | absURL -}}" alt="" aria-label="logo"
+                <img src="{{- site.Params.label.icon | absURL -}}" alt=""
                     height="{{- site.Params.label.iconHeight | default "30" -}}">
                 {{- end -}}
                 {{- else if hasPrefix site.Params.label.iconSVG "<svg" }}
@@ -31,15 +28,18 @@
                 {{- $label_text -}}
             </a>
             {{- end }}
+
+            {{- $lsenabled := (or (not site.Params.disableThemeToggle) (and (not site.Params.disableLangToggle) (hugo.IsMultilingual))) }}
+            {{- if $lsenabled }}
             <div class="logo-switches">
                 {{- if (not site.Params.disableThemeToggle) }}
-                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
-                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -56,32 +56,27 @@
                 {{- end }}
                 
                 {{- if (not site.Params.disableLangToggle) }}
+                    {{- /* mmb.sh override: always list every language, current one shown as active (not a link) */}}
                     {{- $currLang := .Lang -}}
-                    {{- $separator := or $label_text (not site.Params.disableThemeToggle) -}}
                     {{- $translated := .AllTranslations -}}
-                    <ul class="lang-switch">
-                        {{- if $separator }}<li>|</li>{{ end }}
-                        {{- range $i, $language := site.Languages -}}
+                    {{- $separator := or $label_text (not site.Params.disableThemeToggle) -}}
+                    {{- if $separator }}<span class="nav-sep">|</span>{{ end }}
+                    <ul class="lang-menu lang-switch">
+                        {{- range $i, $s := hugo.Sites -}}
+                        {{- $language := $s.Language -}}
                         {{- if gt $i 0 }}<li class="lang-sep">-</li>{{- end -}}
                         {{- $code := $language.Lang -}}
-                        {{- $name := cond (and site.Params.displayFullLangName $language.LanguageName) ($language.LanguageName | emojify) ($code | title) -}}
+                        {{- $name := cond (and site.Params.displayFullLangName $language.Label) ($language.Label | emojify) ($code | title) -}}
                         {{- if eq $currLang $code -}}
                         <li><span class="active-lang" aria-current="true">{{- $name -}}</span></li>
                         {{- else -}}
-                        {{- $targetList := first 1 (where $translated "Lang" $code) -}}
-                        {{- if gt (len $targetList) 0 -}}
-                        {{- $target := index $targetList 0 -}}
+                        {{- /* link to this page's translation, else fall back to that language's home */}}
+                        {{- $target := false -}}
+                        {{- range first 1 (where $translated "Lang" $code) }}{{ $target = . }}{{ end -}}
+                        {{- if not $target }}{{ range first 1 (where site.Home.AllTranslations "Lang" $code) }}{{ $target = . }}{{ end }}{{ end -}}
+                        {{- with $target }}
                         <li>
-                            <a href="{{- $target.Permalink -}}" title="{{ $language.Params.languageAltTitle | default $name }}" aria-label="{{ $name }}">
-                                {{- $name -}}
-                            </a>
-                        </li>
-                        {{- else -}}
-                        {{- $homeList := first 1 (where site.Home.AllTranslations "Lang" $code) -}}
-                        {{- if gt (len $homeList) 0 -}}
-                        {{- $homeTarget := index $homeList 0 -}}
-                        <li>
-                            <a href="{{- $homeTarget.Permalink -}}" title="{{ $language.Params.languageAltTitle | default $name }}" aria-label="{{ $name }}">
+                            <a href="{{- .Permalink -}}" title="{{ $language.Params.languageAltTitle | default $name }}" aria-label="{{ $name }}">
                                 {{- $name -}}
                             </a>
                         </li>
@@ -90,16 +85,15 @@
                         {{- end -}}
                         {{- end -}}
                         {{- end -}}
-                        {{- end -}}
                     </ul>
                 {{- end }}
             </div>
+            {{- end }}
         </div>
-        {{- $currentPage := . }}
-        <ul id="menu">
+        {{- $page_url:= .Permalink | absLangURL }}
+        <ul id="menu" class="menu">
             {{- range site.Menus.main }}
             {{- $menu_item_url := (cond (strings.HasSuffix .URL "/") .URL (printf "%s/" .URL) ) | absLangURL }}
-            {{- $page_url:= $currentPage.Permalink | absLangURL }}
             {{- $is_search := eq (site.GetPage .KeyName).Layout `search` }}
             <li>
                 <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
@@ -109,7 +103,7 @@
                         {{- .Name -}}
                         {{ .Post -}}
                     </span>
-                    {{- if (findRE "://" .URL) }}&nbsp;
+                    {{- if (strings.Contains .URL "://") }}&nbsp;
                     <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
                         stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
                         <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>

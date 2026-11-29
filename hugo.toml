@@ -1,5 +1,5 @@
 baseURL = 'https://mmb.sh/'
-languageCode = 'fr-fr'
+locale = 'fr-FR'
 defaultContentLanguage = 'fr'
 defaultContentLanguageInSubdir = false
 title = 'Bric-à-brac - Maxime Morel-Bailly'
@@ -45,8 +45,8 @@ enableRobotsTXT = true
     url = 'https://www.linkedin.com/in/maximemorelbailly'
 
 [languages.fr]
-  languageCode = 'fr-FR'
-  languageName = 'Français'
+  locale = 'fr-FR'
+  label = 'Français'
   title = 'Le Lab, par Maxime'
   weight = 1
 
@@ -70,8 +70,8 @@ enableRobotsTXT = true
     weight = 20
 
 [languages.en]
-  languageCode = 'en-US'
-  languageName = 'English'
+  locale = 'en-US'
+  label = 'English'
   title = 'The Lab, by Maxime'
   weight = 2
 

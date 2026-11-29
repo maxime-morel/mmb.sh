@@ -1,24 +1,26 @@
+{{- /* mmb.sh override: list every language (current one shown as active) instead of only the other translations */}}
 {{- if .IsTranslated -}}
 {{- $page := . -}}
-{{- if (ne .Layout "search") -}}
-{{- if or .Params.author site.Params.author (.Param "ShowReadingTime") (not .Date.IsZero) -}}&nbsp;|&nbsp;{{- end -}}
-{{- end -}}
-<span>{{- i18n "translations" | default "Translations" }}:</span>
-<ul class="i18n_list">
-    {{- $currLang := $page.Lang -}}
-    {{- range $i, $language := site.Languages -}}
-    {{- if gt $i 0 }}<li class="lang-sep">-</li>{{- end -}}
-    {{- $code := $language.Lang -}}
-    {{- $name := cond (and site.Params.displayFullLangName $language.LanguageName) ($language.LanguageName | emojify) ($code | title) -}}
-    {{- if eq $currLang $code -}}
-    <li><span class="active-lang" aria-current="true">{{- $name -}}</span></li>
-    {{- else -}}
-    {{- $targetList := first 1 (where $page.AllTranslations "Lang" $code) -}}
-    {{- if gt (len $targetList) 0 -}}
-    {{- $target := index $targetList 0 -}}
-    <li><a href="{{ $target.Permalink }}">{{- $name -}}</a></li>
+    {{- if (ne .Layout "search") }}
+        {{- if or (.Param "author") (.Param "ShowReadingTime") (not .Date.IsZero) }}
+            {{- printf "&nbsp;|&nbsp;" | safeHTML -}}
+        {{- end -}}
     {{- end -}}
-    {{- end -}}
-    {{- end -}}
-</ul>
+    <span>{{- i18n "translations" | default "Translations" }}:</span>
+    <ul class="i18n_list">
+        {{- $currLang := $page.Lang -}}
+        {{- range $i, $s := hugo.Sites -}}
+        {{- $language := $s.Language -}}
+        {{- if gt $i 0 }}<li class="lang-sep">-</li>{{- end -}}
+        {{- $code := $language.Lang -}}
+        {{- $name := cond (and site.Params.displayFullLangName $language.Label) ($language.Label | emojify) ($code | title) -}}
+        {{- if eq $currLang $code -}}
+        <li><span class="active-lang" aria-current="true">{{- $name -}}</span></li>
+        {{- else -}}
+        {{- range first 1 (where $page.AllTranslations "Lang" $code) }}
+        <li><a href="{{ .Permalink }}">{{- $name -}}</a></li>
+        {{- end -}}
+        {{- end -}}
+        {{- end -}}
+    </ul>
 {{- end -}}

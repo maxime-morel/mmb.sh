@@ -9,8 +9,10 @@
     margin: 0;
 }
 
-.lang-switch > li:first-child + li {
-    margin-left: 4px;
+/* PaperMod's .lang-menu a uses padding: 0 0.4rem; keep the compact "Fr - En" look */
+.lang-switch a,
+.lang-switch .active-lang {
+    padding: 0 3px;
 }
 
 .lang-switch .lang-sep,
