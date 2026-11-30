@@ -2,7 +2,7 @@
 title: "Docker Sandboxes : isoler Claude Code et Codex sans renoncer au mode autonome"
 date: 2026-11-29
 lastmod: 2026-11-30
-draft: true
+draft: false
 translationKey: "docker-sandboxes-agents-microvm"
 
 slug: "docker-sandboxes-agents-ia-microvm"
