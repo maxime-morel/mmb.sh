@@ -21,7 +21,7 @@ cover:
   relative: false
 
 tags:
-  - "securite-ia"
+  - "ai-security"
   - "injection-de-prompt"
   - "llm"
   - "rag"

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="lven-title lven-desc">
+  <title id="lven-title">How code travels between my workstation and the microVM with localvm</title>
+  <desc id="lven-desc">On the left, my workstation. The Git repository sends into the microVM either one commit (snapshot mode) or a read-only mount (clone mode). In the VM, the agent works on its copy with its own Docker. By default, the network proxy applies the restricted profile: the project's destinations and the kits' own. The optional open profile allows outbound TCP for this VM. The work comes back to the workstation as a patch, or as commits fetched with git fetch, goes through localvm review then localvm apply, which creates a branch localvm/&lt;name&gt;. I merge it myself with git merge.</desc>
+  <defs>
+    <style>
+      .lven-t { fill: var(--primary, #1e1e1e); font: 600 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .lven-s { fill: var(--secondary, #6c6c6c); font: 11.5px/1 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .lven-h { fill: var(--primary, #1e1e1e); font: 700 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .02em; }
+      .lven-box { fill: var(--entry, #ffffff); stroke: var(--secondary, #6c6c6c); stroke-width: 1.2; }
+      .lven-gate { fill: var(--entry, #ffffff); stroke: #2f9e44; stroke-width: 2; }
+      .lven-vm { fill: var(--code-bg, #f5f5f5); stroke: #e8590c; stroke-width: 1.6; stroke-dasharray: 7 5; }
+      .lven-a { fill: none; stroke: var(--primary, #1e1e1e); stroke-width: 1.4; marker-end: url(#lven-arrow); }
+      .lven-d { stroke-dasharray: 5 4; }
+      .lven-head { fill: var(--primary, #1e1e1e); }
+    </style>
+    <marker id="lven-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="lven-head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <text class="lven-h" x="140" y="24" text-anchor="middle">My workstation (trusted)</text>
+  <text class="lven-h" x="575" y="24" text-anchor="middle">microVM (untrusted)</text>
+
+  <!-- Host side -->
+  <rect class="lven-box" x="40" y="50" width="200" height="64" rx="8"/>
+  <text class="lven-t" x="140" y="77" text-anchor="middle">My Git repository</text>
+  <text class="lven-s" x="140" y="97" text-anchor="middle">current branch untouched</text>
+
+  <rect class="lven-gate" x="40" y="196" width="200" height="64" rx="8"/>
+  <text class="lven-t" x="140" y="223" text-anchor="middle">localvm review</text>
+  <text class="lven-s" x="140" y="243" text-anchor="middle">diff + control files</text>
+
+  <rect class="lven-gate" x="40" y="290" width="200" height="58" rx="8"/>
+  <text class="lven-t" x="140" y="314" text-anchor="middle">localvm apply</text>
+  <text class="lven-s" x="140" y="333" text-anchor="middle">creates branch localvm/&lt;name&gt;</text>
+
+  <rect class="lven-box" x="40" y="378" width="200" height="52" rx="8"/>
+  <text class="lven-t" x="140" y="400" text-anchor="middle">git merge</text>
+  <text class="lven-s" x="140" y="419" text-anchor="middle">by hand, after review</text>
+
+  <path class="lven-a" d="M140,260 V287"/>
+  <path class="lven-a" d="M140,348 V375"/>
+  <path class="lven-a" d="M40,404 H20 V82 H37"/>
+
+  <!-- MicroVM -->
+  <rect class="lven-vm" x="440" y="36" width="270" height="318" rx="14"/>
+
+  <rect class="lven-box" x="456" y="50" width="112" height="210" rx="8"/>
+  <text class="lven-t" x="512" y="132" text-anchor="middle">Working</text>
+  <text class="lven-t" x="512" y="150" text-anchor="middle">copy</text>
+  <text class="lven-s" x="512" y="174" text-anchor="middle">fresh Git</text>
+  <text class="lven-s" x="512" y="190" text-anchor="middle">or private clone</text>
+
+  <rect class="lven-box" x="582" y="50" width="114" height="96" rx="8"/>
+  <text class="lven-t" x="639" y="80" text-anchor="middle">Agent</text>
+  <text class="lven-s" x="639" y="100" text-anchor="middle">Claude Code</text>
+  <text class="lven-s" x="639" y="116" text-anchor="middle">or Codex,</text>
+  <text class="lven-s" x="639" y="132" text-anchor="middle">autonomous</text>
+
+  <rect class="lven-box" x="582" y="164" width="114" height="96" rx="8"/>
+  <text class="lven-t" x="639" y="198" text-anchor="middle">Docker</text>
+  <text class="lven-s" x="639" y="218" text-anchor="middle">the VM's own</text>
+  <text class="lven-s" x="639" y="234" text-anchor="middle">builds and tests</text>
+
+  <rect class="lven-box" x="456" y="276" width="240" height="62" rx="8"/>
+  <text class="lven-t" x="576" y="301" text-anchor="middle">Network proxy</text>
+  <text class="lven-s" x="576" y="321" text-anchor="middle">restricted: project list + kits</text>
+
+  <path class="lven-a" d="M576,338 V384"/>
+  <text class="lven-s" x="576" y="402" text-anchor="middle">model provider,</text>
+  <text class="lven-s" x="576" y="418" text-anchor="middle">declared registries</text>
+
+  <!-- In and out -->
+  <text class="lven-s" x="348" y="63" text-anchor="middle">snapshot: one commit</text>
+  <path class="lven-a" d="M240,70 H453"/>
+  <text class="lven-s" x="348" y="91" text-anchor="middle">clone: read-only mount</text>
+  <path class="lven-a lven-d" d="M240,98 H453"/>
+
+  <text class="lven-s" x="348" y="207" text-anchor="middle">snapshot: a patch</text>
+  <path class="lven-a" d="M456,214 H243"/>
+  <text class="lven-s" x="348" y="235" text-anchor="middle">clone: commits via git fetch</text>
+  <path class="lven-a lven-d" d="M456,242 H243"/>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="lvil-title lvil-desc">
+  <title id="lvil-title">Docker Sandboxes isolation layers, simplified</title>
+  <desc id="lvil-desc">On my workstation, the agent runs inside a microVM with its own Linux kernel, separated from the host kernel by the hypervisor (KVM on Linux). The agent has sudo inside the VM and only sees sentinel tokens. The VM runs its own Docker Engine, with its own images, containers and volumes; the host Docker is not reachable. Outbound TCP leaves the VM through a proxy on the host, which applies a hostname allowlist and injects the real tokens: allowed destinations such as the model provider and registries are reachable, other hosts are blocked. UDP is off by default and ICMP is blocked. The exception is the project folder: by default it is mounted read-write into the VM, so the agent's changes land directly on the host.</desc>
+  <defs>
+    <style>
+      .lvil-t { fill: var(--primary, #1e1e1e); font: 600 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .lvil-s { fill: var(--secondary, #6c6c6c); font: 11.5px/1 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .lvil-h { fill: var(--primary, #1e1e1e); font: 700 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .02em; }
+      .lvil-r { fill: #e03131; font: 600 11.5px/1 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .lvil-x { fill: #e03131; font: 700 16px/1 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .lvil-host { fill: none; stroke: var(--secondary, #6c6c6c); stroke-width: 1.2; }
+      .lvil-box { fill: var(--entry, #ffffff); stroke: var(--secondary, #6c6c6c); stroke-width: 1.2; }
+      .lvil-gate { fill: var(--entry, #ffffff); stroke: #2f9e44; stroke-width: 2; }
+      .lvil-blocked { fill: var(--entry, #ffffff); stroke: #e03131; stroke-width: 1.4; stroke-dasharray: 4 3; }
+      .lvil-vm { fill: var(--code-bg, #f5f5f5); stroke: #e8590c; stroke-width: 1.6; stroke-dasharray: 7 5; }
+      .lvil-a { fill: none; stroke: var(--primary, #1e1e1e); stroke-width: 1.4; marker-end: url(#lvil-arrow); }
+      .lvil-no { fill: none; stroke: var(--secondary, #6c6c6c); stroke-width: 1.2; stroke-dasharray: 3 3; }
+      .lvil-blk { fill: none; stroke: #e03131; stroke-width: 1.4; stroke-dasharray: 4 3; marker-end: url(#lvil-arrow-red); }
+      .lvil-rw { fill: none; stroke: #e03131; stroke-width: 2; marker-start: url(#lvil-arrow-red); marker-end: url(#lvil-arrow-red); }
+      .lvil-head { fill: var(--primary, #1e1e1e); }
+      .lvil-head-red { fill: #e03131; }
+    </style>
+    <marker id="lvil-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="lvil-head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="lvil-arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="lvil-head-red" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <text class="lvil-h" x="290" y="24" text-anchor="middle">My workstation (host)</text>
+  <text class="lvil-h" x="652" y="24" text-anchor="middle">Internet</text>
+  <rect class="lvil-host" x="10" y="34" width="560" height="372" rx="14"/>
+
+  <!-- Host side -->
+  <rect class="lvil-box" x="26" y="70" width="170" height="56" rx="8"/>
+  <text class="lvil-t" x="111" y="94" text-anchor="middle">Host kernel</text>
+  <text class="lvil-s" x="111" y="113" text-anchor="middle">not shared with the VM</text>
+
+  <rect class="lvil-box" x="26" y="146" width="170" height="56" rx="8"/>
+  <text class="lvil-t" x="111" y="170" text-anchor="middle">Host Docker</text>
+  <text class="lvil-s" x="111" y="189" text-anchor="middle">no path from the VM</text>
+
+  <rect class="lvil-box" x="26" y="222" width="170" height="56" rx="8"/>
+  <text class="lvil-t" x="111" y="246" text-anchor="middle">Project folder</text>
+  <text class="lvil-s" x="111" y="265" text-anchor="middle">my working tree</text>
+
+  <path class="lvil-no" d="M196,98 H288"/>
+  <text class="lvil-x" x="242" y="104" text-anchor="middle">✕</text>
+  <path class="lvil-no" d="M196,174 H288"/>
+  <text class="lvil-x" x="242" y="180" text-anchor="middle">✕</text>
+
+  <!-- MicroVM -->
+  <rect class="lvil-vm" x="290" y="54" width="260" height="236" rx="12"/>
+  <text class="lvil-t" x="420" y="76" text-anchor="middle">microVM · own Linux kernel (KVM)</text>
+
+  <rect class="lvil-box" x="306" y="90" width="228" height="52" rx="8"/>
+  <text class="lvil-t" x="420" y="112" text-anchor="middle">Agent</text>
+  <text class="lvil-s" x="420" y="130" text-anchor="middle">sudo, sentinel tokens only</text>
+
+  <rect class="lvil-box" x="306" y="154" width="228" height="52" rx="8"/>
+  <text class="lvil-t" x="420" y="176" text-anchor="middle">Docker Engine</text>
+  <text class="lvil-s" x="420" y="194" text-anchor="middle">its own images, containers, volumes</text>
+
+  <rect class="lvil-box" x="306" y="224" width="228" height="52" rx="8"/>
+  <text class="lvil-t" x="420" y="246" text-anchor="middle">Workspace</text>
+  <text class="lvil-s" x="420" y="264" text-anchor="middle">the project, seen from the VM</text>
+
+  <path class="lvil-rw" d="M200,250 H303"/>
+  <text class="lvil-r" x="243" y="241" text-anchor="middle">read-write</text>
+  <text class="lvil-r" x="243" y="268" text-anchor="middle">by default</text>
+
+  <!-- Network -->
+  <path class="lvil-a" d="M420,290 V315"/>
+  <text class="lvil-s" x="428" y="307">outbound TCP</text>
+
+  <rect class="lvil-box" x="290" y="318" width="260" height="72" rx="8"/>
+  <text class="lvil-t" x="420" y="340" text-anchor="middle">Host proxy</text>
+  <text class="lvil-s" x="420" y="358" text-anchor="middle">allowlist by hostname</text>
+  <text class="lvil-s" x="420" y="376" text-anchor="middle">real tokens injected here</text>
+
+  <rect class="lvil-gate" x="595" y="300" width="115" height="50" rx="8"/>
+  <text class="lvil-t" x="652" y="321" text-anchor="middle">Allowed</text>
+  <text class="lvil-s" x="652" y="339" text-anchor="middle">model, registries</text>
+
+  <rect class="lvil-blocked" x="595" y="362" width="115" height="44" rx="8"/>
+  <text class="lvil-t" x="652" y="381" text-anchor="middle">Other hosts</text>
+  <text class="lvil-r" x="652" y="398" text-anchor="middle">blocked</text>
+
+  <path class="lvil-a" d="M550,340 H572 V325 H592"/>
+  <path class="lvil-blk" d="M550,368 H572 V384 H592"/>
+</svg>

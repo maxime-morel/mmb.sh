@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" role="img" aria-labelledby="lvap-title lvap-desc">
+  <title id="lvap-title">Docker Sandboxes by default, then with localvm</title>
+  <desc id="lvap-desc">Top: Docker Sandboxes by default. The project folder is mounted read-write into the microVM, so every file the agent changes, such as a Makefile, a hook or an AGENTS.md, lands on my workstation instantly. Bottom: with localvm. My Git repository sends one commit, or a read-only clone, into the microVM. The agent works on its own copy with its own Docker. Only a patch or commits come back, through localvm review, which shows the diff and flags sensitive files. localvm apply then creates a branch localvm/&lt;name&gt;, which I merge myself with git merge.</desc>
+  <defs>
+    <style>
+      .lvap-t { fill: var(--primary, #1e1e1e); font: 600 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .lvap-s { fill: var(--secondary, #6c6c6c); font: 11.5px/1 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .lvap-h { fill: var(--primary, #1e1e1e); font: 700 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .02em; }
+      .lvap-row { fill: var(--secondary, #6c6c6c); font: 700 11.5px/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+      .lvap-warn { fill: #e03131; font: 600 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .lvap-box { fill: var(--entry, #ffffff); stroke: var(--secondary, #6c6c6c); stroke-width: 1.2; }
+      .lvap-gate { fill: var(--entry, #ffffff); stroke: #2f9e44; stroke-width: 2; }
+      .lvap-vm { fill: var(--code-bg, #f5f5f5); stroke: #e8590c; stroke-width: 1.6; stroke-dasharray: 7 5; }
+      .lvap-a { fill: none; stroke: var(--primary, #1e1e1e); stroke-width: 1.4; marker-end: url(#lvap-arrow); }
+      .lvap-rw { fill: none; stroke: #e03131; stroke-width: 2; marker-start: url(#lvap-arrow-red); marker-end: url(#lvap-arrow-red); }
+      .lvap-sep { stroke: var(--border, #d0d0d0); stroke-width: 1; stroke-dasharray: 3 4; }
+      .lvap-head { fill: var(--primary, #1e1e1e); }
+      .lvap-head-red { fill: #e03131; }
+    </style>
+    <marker id="lvap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="lvap-head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="lvap-arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path class="lvap-head-red" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <text class="lvap-h" x="150" y="22" text-anchor="middle">My workstation</text>
+  <text class="lvap-h" x="570" y="22" text-anchor="middle">Docker Sandboxes microVM</text>
+
+  <!-- Row 1: sbx default -->
+  <text class="lvap-row" x="20" y="48">By default</text>
+
+  <rect class="lvap-box" x="50" y="62" width="200" height="56" rx="8"/>
+  <text class="lvap-t" x="150" y="86" text-anchor="middle">Project folder</text>
+  <text class="lvap-s" x="150" y="105" text-anchor="middle">my working tree</text>
+
+  <rect class="lvap-vm" x="440" y="54" width="260" height="72" rx="12"/>
+  <rect class="lvap-box" x="470" y="62" width="200" height="56" rx="8"/>
+  <text class="lvap-t" x="570" y="86" text-anchor="middle">Agent</text>
+  <text class="lvap-s" x="570" y="105" text-anchor="middle">autonomous mode</text>
+
+  <path class="lvap-rw" d="M256,90 H464"/>
+  <text class="lvap-s" x="352" y="80" text-anchor="middle">read-write mount</text>
+  <text class="lvap-s" x="352" y="108" text-anchor="middle">changes land instantly</text>
+
+  <text class="lvap-warn" x="360" y="150" text-anchor="middle">Makefile, hooks, AGENTS.md… changed directly on my workstation</text>
+
+  <line class="lvap-sep" x1="20" y1="170" x2="700" y2="170"/>
+
+  <!-- Row 2: localvm -->
+  <text class="lvap-row" x="20" y="194">With localvm</text>
+
+  <rect class="lvap-box" x="50" y="206" width="200" height="52" rx="8"/>
+  <text class="lvap-t" x="150" y="228" text-anchor="middle">My Git repository</text>
+  <text class="lvap-s" x="150" y="246" text-anchor="middle">current branch untouched</text>
+
+  <rect class="lvap-gate" x="50" y="284" width="200" height="52" rx="8"/>
+  <text class="lvap-t" x="150" y="306" text-anchor="middle">localvm review</text>
+  <text class="lvap-s" x="150" y="324" text-anchor="middle">diff + sensitive files flagged</text>
+
+  <rect class="lvap-gate" x="50" y="364" width="200" height="52" rx="8"/>
+  <text class="lvap-t" x="150" y="386" text-anchor="middle">localvm apply</text>
+  <text class="lvap-s" x="150" y="404" text-anchor="middle">creates branch localvm/&lt;name&gt;</text>
+
+  <rect class="lvap-vm" x="440" y="200" width="260" height="146" rx="12"/>
+  <rect class="lvap-box" x="470" y="218" width="200" height="110" rx="8"/>
+  <text class="lvap-t" x="570" y="264" text-anchor="middle">Agent</text>
+  <text class="lvap-s" x="570" y="284" text-anchor="middle">on its own copy,</text>
+  <text class="lvap-s" x="570" y="300" text-anchor="middle">with its own Docker</text>
+
+  <path class="lvap-a" d="M250,232 H467"/>
+  <text class="lvap-s" x="358" y="223" text-anchor="middle">one commit</text>
+  <text class="lvap-s" x="358" y="248" text-anchor="middle">or read-only</text>
+
+  <path class="lvap-a" d="M470,310 H253"/>
+  <text class="lvap-s" x="362" y="301" text-anchor="middle">patch or commits</text>
+  <text class="lvap-s" x="362" y="326" text-anchor="middle">nothing else comes back</text>
+
+  <path class="lvap-a" d="M150,336 V361"/>
+  <path class="lvap-a" d="M50,390 H30 V232 H47"/>
+  <text class="lvap-s" x="24" y="311" text-anchor="middle" transform="rotate(-90 24 311)">git merge, by hand</text>
+</svg>

@@ -1,0 +1,22 @@
+.inline-svg {
+    margin: 28px 0;
+}
+
+/* Diagrams stay legible on phones: they scroll sideways instead of shrinking below this width. */
+.inline-svg__frame {
+    overflow-x: auto;
+}
+
+.inline-svg__frame svg {
+    display: block;
+    width: 100%;
+    min-width: 560px;
+    height: auto;
+}
+
+.inline-svg figcaption {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--secondary);
+    text-align: center;
+}

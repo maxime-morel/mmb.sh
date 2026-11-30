@@ -1,0 +1,12 @@
+{{- /* Inline an SVG from assets/, so it can use the theme's CSS variables and follow the light/dark toggle. */ -}}
+{{- $src := .Get "src" -}}
+{{- with resources.Get $src -}}
+<figure class="inline-svg">
+  <div class="inline-svg__frame">{{ .Content | safeHTML }}</div>
+  {{- with $.Get "caption" }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>
+{{- else -}}
+{{- errorf "inline-svg: %q not found under assets/" $src -}}
+{{- end -}}
